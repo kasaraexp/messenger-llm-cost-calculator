@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-24",
+  "disclaimer": "Indicative community reference rates only. Provider pricing, FX rates, and cache rules change frequently — pass --rates custom.json with your exact contract rates or verify current snapshots at https://rullm.org/prices/.",
+  "fx_defaults": {
+    "USD": 1,
+    "RUB": 82.5,
+    "KZT": 510
+  },
+  "whisper_stt_usd_per_min": 0.006,
+  "presets": {
+    "whatsapp-smb": {
+      "label": "WhatsApp SMB sales & booking bot",
+      "dialogsPerDay": 500,
+      "turnsPerDialog": 6,
+      "systemPromptTokens": 1200,
+      "userTokensPerTurn": 90,
+      "assistantTokensPerTurn": 140,
+      "voicePct": 25,
+      "avgVoiceSeconds": 18,
+      "cacheHitPct": 70,
+      "cyrillic": true
+    },
+    "tg-support": {
+      "label": "Telegram customer support & FAQ bot",
+      "dialogsPerDay": 1000,
+      "turnsPerDialog": 5,
+      "systemPromptTokens": 1800,
+      "userTokensPerTurn": 110,
+      "assistantTokensPerTurn": 180,
+      "voicePct": 10,
+      "avgVoiceSeconds": 15,
+      "cacheHitPct": 75,
+      "cyrillic": true
+    },
+    "tg-voice": {
+      "label": "Telegram voice-first assistant & CRM secretary",
+      "dialogsPerDay": 400,
+      "turnsPerDialog": 8,
+      "systemPromptTokens": 1000,
+      "userTokensPerTurn": 130,
+      "assistantTokensPerTurn": 160,
+      "voicePct": 65,
+      "avgVoiceSeconds": 28,
+      "cacheHitPct": 60,
+      "cyrillic": true
+    }
+  },
+  "providers": [
+    {
+      "id": "deepseek-official",
+      "name": "DeepSeek Official",
+      "category": "official",
+      "model": "deepseek-chat (V4.1 Flash)",
+      "usd_per_1m_in": 0.15,
+      "usd_per_1m_out": 0.60,
+      "cache_discount": 0.90,
+      "monthly_fixed_usd": 0,
+      "tiers": {
+        "cheap": {
+          "model": "deepseek-chat",
+          "usd_per_1m_in": 0.15,
+          "usd_per_1m_out": 0.60,
+          "cache_discount": 0.90
+        },
+        "flagship": {
+          "model": "deepseek-reasoner",
+          "usd_per_1m_in": 0.55,
+          "usd_per_1m_out": 2.19,
+          "cache_discount": 0.75
+        }
+      },
+      "payment_methods": ["Foreign cards", "PayPal"],
+      "region_notes": "Official USD API; Russian cards are not accepted, works with international cards from KZ."
+    },
+    {
+      "id": "openai-official",
+      "name": "OpenAI Official",
+      "category": "official",
+      "model": "gpt-6.2-sol / mini-class",
+      "usd_per_1m_in": 2.00,
+      "usd_per_1m_out": 10.00,
+      "cache_discount": 0.75,
+      "monthly_fixed_usd": 0,
+      "tiers": {
+        "cheap": {
+          "model": "gpt-6.2-sol",
+          "usd_per_1m_in": 2.00,
+          "usd_per_1m_out": 10.00,
+          "cache_discount": 0.75
+        },
+        "flagship": {
+          "model": "gpt-6.3-astra",
+          "usd_per_1m_in": 8.00,
+          "usd_per_1m_out": 40.00,
+          "cache_discount": 0.75
+        }
+      },
+      "payment_methods": ["Foreign cards"],
+      "region_notes": "Official USD API; blocked for RU cards/IPs; accessible in KZ with local Visa/Mastercard."
+    },
+    {
+      "id": "anthropic-official",
+      "name": "Anthropic Official",
+      "category": "official",
+      "model": "claude-sonnet / opus-class",
+      "usd_per_1m_in": 4.00,
+      "usd_per_1m_out": 20.00,
+      "cache_discount": 0.90,
+      "monthly_fixed_usd": 0,
+      "tiers": {
+        "cheap": {
+          "model": "claude-haiku-class",
+          "usd_per_1m_in": 1.00,
+          "usd_per_1m_out": 5.00,
+          "cache_discount": 0.90
+        },
+        "flagship": {
+          "model": "claude-opus-5-5",
+          "usd_per_1m_in": 4.00,
+          "usd_per_1m_out": 20.00,
+          "cache_discount": 0.90
+        }
+      },
+      "payment_methods": ["Foreign cards"],
+      "region_notes": "Official USD API; requires supported region and foreign card; native prompt caching up to 90%."
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "category": "global_router",
+      "model": "deepseek/deepseek-v4.1-flash (USD +5.5% topup)",
+      "usd_per_1m_in": 0.16,
+      "usd_per_1m_out": 0.64,
+      "cache_discount": 0.90,
+      "monthly_fixed_usd": 0,
+      "tiers": {
+        "cheap": {
+          "model": "deepseek/deepseek-v4.1-flash",
+          "usd_per_1m_in": 0.16,
+          "usd_per_1m_out": 0.64,
+          "cache_discount": 0.90
+        },
+        "flagship": {
+          "model": "anthropic/claude-opus-5.5",
+          "usd_per_1m_in": 4.22,
+          "usd_per_1m_out": 21.10,
+          "cache_discount": 0.90
+        }
+      },
+      "payment_methods": ["KZ/Foreign cards (+5.5%)", "Crypto USDC/USDT"],
+      "region_notes": "Global router (460+ models); popular baseline in KZ; does not accept RU SBP or B2B UPD."
+    },
+    {
+      "id": "proxyapi",
+      "name": "ProxyAPI",
+      "category": "ru_kz_gateway",
+      "model": "deepseek-v4.1-flash (RU B2B)",
+      "usd_per_1m_in": 0.32,
+      "usd_per_1m_out": 1.26,
+      "cache_discount": 0.50,
+      "monthly_fixed_usd": 0,
+      "tiers": {
+        "cheap": {
+          "model": "deepseek-v4.1-flash",
+          "usd_per_1m_in": 0.32,
+          "usd_per_1m_out": 1.26,
+          "cache_discount": 0.50
+        },
+        "flagship": {
+          "model": "claude-opus-5-5",
+          "usd_per_1m_in": 10.18,
+          "usd_per_1m_out": 50.91,
+          "cache_discount": 0.75
+        }
+      },
+      "payment_methods": ["SBP", "RU cards", "B2B Invoice/UPD/EDO"],
+      "region_notes": "Established RU gateway with full B2B accounting documents (UPD/EDO); higher retail markup."
+    },
+    {
+      "id": "polza",
+      "name": "Polza.ai",
+      "category": "ru_kz_gateway",
+      "model": "deepseek-v4.1-flash (400+ catalog)",
+      "usd_per_1m_in": 0.27,
+      "usd_per_1m_out": 1.07,
+      "cache_discount": 0.75,
+      "monthly_fixed_usd": 0,
+      "tiers": {
+        "cheap": {
+          "model": "deepseek-v4.1-flash",
+          "usd_per_1m_in": 0.27,
+          "usd_per_1m_out": 1.07,
+          "cache_discount": 0.75
+        },
+        "flagship": {
+          "model": "claude-opus-5-5",
+          "usd_per_1m_in": 5.33,
+          "usd_per_1m_out": 26.67,
+          "cache_discount": 0.875
+        }
+      },
+      "payment_methods": ["SBP", "RU cards", "B2B Invoice/UPD"],
+      "region_notes": "RU aggregator with 400+ models, team roles, built-in failover, and B2B UPD."
+    },
+    {
+      "id": "routerai",
+      "name": "RouterAI",
+      "category": "ru_kz_gateway",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "usd_per_1m_in": 0.20,
+      "usd_per_1m_out": 0.61,
+      "cache_discount": 0.90,
+      "monthly_fixed_usd": 0,
+      "tiers": {
+        "cheap": {
+          "model": "deepseek/deepseek-v4.1-flash",
+          "usd_per_1m_in": 0.20,
+          "usd_per_1m_out": 0.61,
+          "cache_discount": 0.90
+        },
+        "flagship": {
+          "model": "anthropic/claude-opus-5.5",
+          "usd_per_1m_in": 5.26,
+          "usd_per_1m_out": 26.28,
+          "cache_discount": 0.95
+        }
+      },
+      "payment_methods": ["SBP", "RU cards"],
+      "region_notes": "RU OpenRouter-style aggregator (600+ models) billed in RUB without monthly subscription."
+    },
+    {
+      "id": "vsegpt",
+      "name": "VseGPT",
+      "category": "ru_kz_gateway",
+      "model": "deepseek-chat (hybrid plan + tokens)",
+      "usd_per_1m_in": 0.85,
+      "usd_per_1m_out": 2.67,
+      "cache_discount": 0.50,
+      "monthly_fixed_usd": 4.84,
+      "tiers": {
+        "cheap": {
+          "model": "deepseek-chat",
+          "usd_per_1m_in": 0.85,
+          "usd_per_1m_out": 2.67,
+          "cache_discount": 0.50
+        },
+        "flagship": {
+          "model": "claude-sonnet-4.5",
+          "usd_per_1m_in": 4.85,
+          "usd_per_1m_out": 24.24,
+          "cache_discount": 0.75
+        }
+      },
+      "payment_methods": ["SBP", "RU cards", "B2B Invoice"],
+      "region_notes": "RU web-chat + API service (~440 models); includes ~399 RUB/mo plan fee for top-tier API models."
+    },
+    {
+      "id": "aitunnel",
+      "name": "AITunnel",
+      "category": "ru_kz_gateway",
+      "model": "deepseek-chat",
+      "usd_per_1m_in": 0.73,
+      "usd_per_1m_out": 2.91,
+      "cache_discount": 0.50,
+      "monthly_fixed_usd": 0,
+      "tiers": {
+        "cheap": {
+          "model": "deepseek-chat",
+          "usd_per_1m_in": 0.73,
+          "usd_per_1m_out": 2.91,
+          "cache_discount": 0.50
+        },
+        "flagship": {
+          "model": "claude-opus-5-5",
+          "usd_per_1m_in": 5.58,
+          "usd_per_1m_out": 27.88,
+          "cache_discount": 0.75
+        }
+      },
+      "payment_methods": ["SBP", "RU cards", "B2B Invoice"],
+      "region_notes": "RU gateway popular for small bots; straightforward dashboard, higher retail token multiplier."
+    },
+    {
+      "id": "bothub",
+      "name": "BotHub",
+      "category": "ru_kz_gateway",
+      "model": "deepseek-chat (Caps billing)",
+      "usd_per_1m_in": 0.39,
+      "usd_per_1m_out": 1.55,
+      "cache_discount": 0.0,
+      "monthly_fixed_usd": 0,
+      "tiers": {
+        "cheap": {
+          "model": "deepseek-chat",
+          "usd_per_1m_in": 0.39,
+          "usd_per_1m_out": 1.55,
+          "cache_discount": 0.0
+        },
+        "flagship": {
+          "model": "claude-opus-5-5",
+          "usd_per_1m_in": 5.94,
+          "usd_per_1m_out": 29.70,
+          "cache_discount": 0.0
+        }
+      },
+      "payment_methods": ["SBP", "RU cards", "USDT", "B2B Invoice"],
+      "region_notes": "RU/KZ multi-channel platform (Telegram bot + web + API) using Caps packages; no explicit cache discount."
+    },
+    {
+      "id": "genapi",
+      "name": "GenAPI",
+      "category": "ru_kz_gateway",
+      "model": "deepseek-chat",
+      "usd_per_1m_in": 0.48,
+      "usd_per_1m_out": 1.94,
+      "cache_discount": 0.0,
+      "monthly_fixed_usd": 0,
+      "tiers": {
+        "cheap": {
+          "model": "deepseek-chat",
+          "usd_per_1m_in": 0.48,
+          "usd_per_1m_out": 1.94,
+          "cache_discount": 0.0
+        },
+        "flagship": {
+          "model": "claude-opus-5-5",
+          "usd_per_1m_in": 6.30,
+          "usd_per_1m_out": 31.52,
+          "cache_discount": 0.0
+        }
+      },
+      "payment_methods": ["SBP", "RU cards", "B2B Invoice"],
+      "region_notes": "RU REST/media gateway with legal-entity billing; no explicit prompt cache billing discount."
+    },
+    {
+      "id": "hydraai",
+      "name": "HydraAI",
+      "category": "ru_kz_gateway",
+      "model": "deepseek-v4-flash",
+      "usd_per_1m_in": 0.08,
+      "usd_per_1m_out": 0.32,
+      "cache_discount": 0.90,
+      "monthly_fixed_usd": 0,
+      "tiers": {
+        "cheap": {
+          "model": "deepseek-v4-flash",
+          "usd_per_1m_in": 0.08,
+          "usd_per_1m_out": 0.32,
+          "cache_discount": 0.90
+        },
+        "flagship": {
+          "model": "claude-opus-5.5",
+          "usd_per_1m_in": 2.28,
+          "usd_per_1m_out": 11.39,
+          "cache_discount": 0.90
+        }
+      },
+      "payment_methods": ["SBP", "RU cards", "USDT"],
+      "region_notes": "RU/KZ discount gateway (~80 models) with public JSON pricing; no B2B UPD documents."
+    },
+    {
+      "id": "modelseed",
+      "name": "Modelseed",
+      "category": "ru_kz_gateway",
+      "model": "deepseek-v4.1-flash (off-peak)",
+      "usd_per_1m_in": 0.082,
+      "usd_per_1m_out": 0.329,
+      "cache_discount": 0.95,
+      "monthly_fixed_usd": 0,
+      "tiers": {
+        "cheap": {
+          "model": "deepseek-v4.1-flash",
+          "usd_per_1m_in": 0.082,
+          "usd_per_1m_out": 0.329,
+          "cache_discount": 0.95
+        },
+        "flagship": {
+          "model": "claude-opus-5-5 (standard)",
+          "usd_per_1m_in": 1.17,
+          "usd_per_1m_out": 5.83,
+          "cache_discount": 0.95
+        }
+      },
+      "payment_methods": ["SBP packages", "Binance Pay", "USDT"],
+      "region_notes": "RU/KZ discount gateway (~35 curated models); no B2B UPD/EDO documents; smaller catalog."
+    }
+  ]
+}
