@@ -1,0 +1,38 @@
+{
+  "name": "messenger-llm-cost-calculator",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js CLI and ESM library to estimate real monthly RUB, KZT, and USD costs of Russian/Kazakh Telegram and WhatsApp AI bots across official LLM APIs and RU/KZ gateways.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/calculator.mjs",
+  "exports": {
+    ".": "./src/calculator.mjs"
+  },
+  "bin": {
+    "messenger-llm-cost": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "node ./bin/cli.mjs"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "keywords": [
+    "llm",
+    "cost-calculator",
+    "telegram-bot",
+    "whatsapp-bot",
+    "prompt-caching",
+    "cyrillic",
+    "whisper",
+    "rub",
+    "kzt",
+    "ai-api"
+  ],
+  "homepage": "https://rullm.org/calculator/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kasaraexp/messenger-llm-cost-calculator.git"
+  }
+}
